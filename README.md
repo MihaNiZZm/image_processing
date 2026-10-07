@@ -33,6 +33,58 @@ Python 3.11. Выйти из окружения можно командой `dea
 - `.venv` изолирует версии библиотек этого проекта от остальных.
 - `requirements.txt` — воспроизводимый список прямых зависимостей.
 
+## Задания 6–10
+
+Новые работы оформлены как воспроизводимые отчёты в `notebooks/`, а их
+переиспользуемая логика находится в пакете `cv_labs/`:
+
+| Ноутбук | Содержание |
+| --- | --- |
+| `task_06_adaptive_threshold.ipynb` | порог Оцу и адаптивная бинаризация текста |
+| `task_07_filtering.ipynb` | шум, фильтрация, PSNR, Собель и Лаплас |
+| `task_08_canny_contours.ipynb` | Кэнни, внешние контуры и размер объекта |
+| `task_09_hough_lines.ipynb` | поиск линий через `HoughLinesP` |
+| `task_10_corner_detectors.ipynb` | Harris, Shi–Tomasi и преобразования |
+
+Вычисления выполняются OpenCV, а графики выводятся Matplotlib прямо в
+ноутбуках. Все ноутбуки запускаются сверху вниз без ручного ввода.
+
+Пример повторного использования функций:
+
+```python
+from cv_labs import adaptive_threshold, load_image
+
+image = load_image("input/task_06_text.jpg")
+binary = adaptive_threshold(image, "gaussian", block_size=31, c=9)
+```
+
+Запуск JupyterLab из корня проекта:
+
+```bash
+source .venv/bin/activate
+jupyter lab
+```
+
+Запуск только тестов для заданий 6–10:
+
+```bash
+python -m unittest \
+  tests.test_thresholding \
+  tests.test_filtering \
+  tests.test_contours \
+  tests.test_hough \
+  tests.test_features -v
+```
+
+Автоматическое выполнение отдельного ноутбука:
+
+```bash
+jupyter nbconvert --to notebook --execute \
+  notebooks/task_06_adaptive_threshold.ipynb \
+  --output /tmp/task_06.ipynb \
+  --ExecutePreprocessor.timeout=180
+```
+
 OpenCV обычно хранит цветные изображения в порядке BGR, а Matplotlib ожидает
 RGB. Перед `plt.imshow` преобразуйте цвет:
 

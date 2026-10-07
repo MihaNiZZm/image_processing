@@ -5,6 +5,21 @@ from pathlib import Path
 import numpy as np
 
 try:
+    from cv_labs import (
+        adaptive_threshold as public_adaptive_threshold,
+        add_gaussian_noise as public_add_gaussian_noise,
+        detect_edges as public_detect_edges,
+        detect_line_segments as public_detect_line_segments,
+        harris_corners as public_harris_corners,
+    )
+except ImportError:
+    public_adaptive_threshold = None
+    public_add_gaussian_noise = None
+    public_detect_edges = None
+    public_detect_line_segments = None
+    public_harris_corners = None
+
+try:
     from cv_labs.thresholding import adaptive_threshold, otsu_threshold
     from cv_labs.visualization import load_image, to_gray, to_rgb
 except ModuleNotFoundError:
@@ -94,6 +109,19 @@ class ThresholdingTest(unittest.TestCase):
         """Catches silently choosing a different adaptive algorithm."""
         with self.assertRaisesRegex(ValueError, "method"):
             adaptive_threshold(self.color, "median", block_size=3, c=2)
+
+
+class PublicApiTest(unittest.TestCase):
+    def test_package_exports_main_reusable_operations(self):
+        """Catches removing the stable package-level entry points."""
+        exports = (
+            public_adaptive_threshold,
+            public_add_gaussian_noise,
+            public_detect_edges,
+            public_detect_line_segments,
+            public_harris_corners,
+        )
+        self.assertTrue(all(item is not None for item in exports))
 
 
 if __name__ == "__main__":
