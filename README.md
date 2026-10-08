@@ -85,6 +85,39 @@ jupyter nbconvert --to notebook --execute \
   --ExecutePreprocessor.timeout=180
 ```
 
+## Задания 11–14
+
+Продолжение использует ту же схему: исследование и графики находятся в
+ноутбуках, а тестируемые функции — в небольших модулях `cv_labs/`.
+
+| Ноутбук | Содержание | Модуль |
+| --- | --- | --- |
+| `task_11_feature_matching.ipynb` | ORB, BFMatcher, ratio test и RANSAC | `cv_labs/matching.py` |
+| `task_12_watershed.ipynb` | маркерная сегментация watershed | `cv_labs/segmentation.py` |
+| `task_13_mnist_cnn.ipynb` | CNN на MNIST и анализ ошибок | `cv_labs/mnist_cnn.py` |
+| `task_14_autostereogram.ipynb` | текстовые и геометрические автостереограммы | `cv_labs/stereogram.py` |
+
+Задача 13 использует CPU или CUDA автоматически. При первом запуске MNIST
+скачивается в `data/`, а обученные веса сохраняются в `artifacts/`. Обе папки
+игнорируются Git. Для установки CPU-сборки PyTorch без CUDA можно использовать
+официальный индекс колёс:
+
+```bash
+python -m pip install --index-url https://download.pytorch.org/whl/cpu \
+  "torch>=2.10,<3" "torchvision>=0.25,<1"
+python -m pip install -r requirements.txt
+```
+
+Запуск тестов только для заданий 11–14:
+
+```bash
+python -m unittest \
+  tests.test_matching \
+  tests.test_segmentation \
+  tests.test_mnist_cnn \
+  tests.test_stereogram -v
+```
+
 OpenCV обычно хранит цветные изображения в порядке BGR, а Matplotlib ожидает
 RGB. Перед `plt.imshow` преобразуйте цвет:
 
