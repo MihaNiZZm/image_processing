@@ -29,6 +29,7 @@ from cv_labs.filtering import (
 )
 from cv_labs.hough import detect_line_segments, draw_line_segments
 from cv_labs.matching import FeatureMatchResult, draw_feature_matches, match_orb_images
+from cv_labs.optical_flow import OpticalFlowResult, detect_track_points, draw_flow_tracks, track_lucas_kanade
 from cv_labs.segmentation import WatershedResult, draw_watershed_boundaries, watershed_segment
 from cv_labs.stereogram import generate_autostereogram, shape_depth_map, text_depth_map
 from cv_labs.thresholding import adaptive_threshold, otsu_threshold
@@ -37,6 +38,7 @@ from cv_labs.visualization import load_image, to_gray, to_rgb
 __all__ = [
     "ObjectMeasurement",
     "FeatureMatchResult",
+    "OpticalFlowResult",
     "WatershedResult",
     "adaptive_threshold",
     "add_gaussian_noise",
@@ -46,11 +48,13 @@ __all__ = [
     "calculate_psnr",
     "classify_object_size",
     "detect_edges",
+    "detect_track_points",
     "detect_line_segments",
     "draw_all_contours",
     "draw_keypoints",
     "draw_line_segments",
     "draw_feature_matches",
+    "draw_flow_tracks",
     "draw_watershed_boundaries",
     "draw_object_measurement",
     "find_external_contours",
@@ -68,6 +72,7 @@ __all__ = [
     "sobel_edges",
     "to_gray",
     "to_rgb",
+    "track_lucas_kanade",
     "text_depth_map",
     "warp_affine",
     "warp_perspective",
