@@ -30,6 +30,7 @@ from cv_labs.filtering import (
 from cv_labs.hough import detect_line_segments, draw_line_segments
 from cv_labs.matching import FeatureMatchResult, draw_feature_matches, match_orb_images
 from cv_labs.segmentation import WatershedResult, draw_watershed_boundaries, watershed_segment
+from cv_labs.stereogram import generate_autostereogram, shape_depth_map, text_depth_map
 from cv_labs.thresholding import adaptive_threshold, otsu_threshold
 from cv_labs.visualization import load_image, to_gray, to_rgb
 
@@ -54,6 +55,7 @@ __all__ = [
     "draw_object_measurement",
     "find_external_contours",
     "gaussian_filter",
+    "generate_autostereogram",
     "harris_corners",
     "laplacian_edges",
     "load_image",
@@ -62,9 +64,11 @@ __all__ = [
     "otsu_threshold",
     "select_largest_object",
     "shi_tomasi_corners",
+    "shape_depth_map",
     "sobel_edges",
     "to_gray",
     "to_rgb",
+    "text_depth_map",
     "warp_affine",
     "warp_perspective",
     "watershed_segment",
