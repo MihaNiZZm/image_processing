@@ -29,12 +29,14 @@ from cv_labs.filtering import (
 )
 from cv_labs.hough import detect_line_segments, draw_line_segments
 from cv_labs.matching import FeatureMatchResult, draw_feature_matches, match_orb_images
+from cv_labs.segmentation import WatershedResult, draw_watershed_boundaries, watershed_segment
 from cv_labs.thresholding import adaptive_threshold, otsu_threshold
 from cv_labs.visualization import load_image, to_gray, to_rgb
 
 __all__ = [
     "ObjectMeasurement",
     "FeatureMatchResult",
+    "WatershedResult",
     "adaptive_threshold",
     "add_gaussian_noise",
     "add_uniform_noise",
@@ -48,6 +50,7 @@ __all__ = [
     "draw_keypoints",
     "draw_line_segments",
     "draw_feature_matches",
+    "draw_watershed_boundaries",
     "draw_object_measurement",
     "find_external_contours",
     "gaussian_filter",
@@ -64,4 +67,5 @@ __all__ = [
     "to_rgb",
     "warp_affine",
     "warp_perspective",
+    "watershed_segment",
 ]
