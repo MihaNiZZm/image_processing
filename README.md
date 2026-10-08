@@ -118,6 +118,22 @@ python -m unittest \
   tests.test_stereogram -v
 ```
 
+## Задания 15–16
+
+| Ноутбук | Содержание | Модуль |
+| --- | --- | --- |
+| `task_15_optical_flow.ipynb` | Shi–Tomasi и пирамидальный Lucas–Kanade с forward–backward проверкой | `cv_labs/optical_flow.py` |
+| `task_16_road_detection.ipynb` | HSV-сегментация и направленная морфология дорог | `cv_labs/roads.py` |
+
+Спутниковый снимок `input/task_16_satellite.jpg` извлечён из исходного PDF
+задания, поэтому эксперимент не зависит от сетевых ресурсов.
+
+Запуск тестов заданий 15–16:
+
+```bash
+python -m unittest tests.test_optical_flow tests.test_roads -v
+```
+
 OpenCV обычно хранит цветные изображения в порядке BGR, а Matplotlib ожидает
 RGB. Перед `plt.imshow` преобразуйте цвет:
 
