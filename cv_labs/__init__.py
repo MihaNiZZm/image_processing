@@ -28,11 +28,13 @@ from cv_labs.filtering import (
     sobel_edges,
 )
 from cv_labs.hough import detect_line_segments, draw_line_segments
+from cv_labs.matching import FeatureMatchResult, draw_feature_matches, match_orb_images
 from cv_labs.thresholding import adaptive_threshold, otsu_threshold
 from cv_labs.visualization import load_image, to_gray, to_rgb
 
 __all__ = [
     "ObjectMeasurement",
+    "FeatureMatchResult",
     "adaptive_threshold",
     "add_gaussian_noise",
     "add_uniform_noise",
@@ -45,6 +47,7 @@ __all__ = [
     "draw_all_contours",
     "draw_keypoints",
     "draw_line_segments",
+    "draw_feature_matches",
     "draw_object_measurement",
     "find_external_contours",
     "gaussian_filter",
@@ -52,6 +55,7 @@ __all__ = [
     "laplacian_edges",
     "load_image",
     "median_filter",
+    "match_orb_images",
     "otsu_threshold",
     "select_largest_object",
     "shi_tomasi_corners",
